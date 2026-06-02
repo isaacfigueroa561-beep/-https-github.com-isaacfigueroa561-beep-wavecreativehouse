@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wave Creative Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Wave Creative Studio — branding, websites, and campaigns by Isaac &amp; Julian, Las Vegas.">
+
+<link rel="icon" type="image/png" href="assets/logo-mark.png">
+<link rel="stylesheet" href="wave.css">
+
+<style>
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; padding: 0; background: var(--wave-cream); color: var(--fg-1); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  img { display: block; max-width: 100%; }
+  button { font-family: inherit; cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--wave-coral); color: var(--wave-cream); }
+
+  /* keyframes */
+  @keyframes wv-marquee   { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes wv-fadeIn    { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes wv-slideUp   { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  @keyframes wv-fadeRise  { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes wv-floatA    { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-10px) rotate(-6deg); } }
+  @keyframes wv-floatB    { 0%,100% { transform: translateY(0) rotate(8deg); }  50% { transform: translateY(-14px) rotate(8deg); } }
+  @keyframes wv-floatC    { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px)  rotate(-2deg); } }
+  @keyframes wv-spin      { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  /* layout */
+  .frame { max-width: 1320px; margin: 0 auto; padding: 0 64px; }
+  @media (max-width: 720px) { .frame { padding: 0 20px; } }
+
+  /* focus */
+  :focus-visible { outline: 2px solid var(--wave-cobalt); outline-offset: 3px; border-radius: 4px; }
+
+  /* skip link */
+  .skip-link {
+    position: fixed; top: -100%; left: 24px; z-index: 9999;
+    background: var(--wave-cobalt); color: var(--wave-cream);
+    padding: 10px 20px; border-radius: 999px;
+    font-family: var(--font-sans); font-weight: 700; font-size: 14px;
+    transition: top 120ms;
+  }
+  .skip-link:focus { top: 24px; }
+
+  /* utility */
+  .eyebrow { font-family: var(--font-condensed); text-transform: uppercase; letter-spacing: 0.18em; font-size: 12px; color: var(--fg-3); }
+  .display { font-family: var(--font-condensed); font-weight: 400; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.9; margin: 0; color: inherit; }
+  .display .serif-it, .serif-it { color: inherit; }
+  .serif-it { font-family: var(--font-serif); font-style: italic; text-transform: lowercase; font-weight: 400; letter-spacing: -0.02em; }
+  .tag {
+    display: inline-block;
+    font-family: var(--font-condensed); font-size: 11px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    padding: 5px 11px; border: 1.5px solid var(--wave-ink);
+    border-radius: 999px; color: var(--wave-ink);
+    background: transparent;
+  }
+  .tag.dark { background: var(--wave-ink); color: var(--wave-cream); border-color: var(--wave-ink); }
+  .tag.light { background: rgba(255,255,255,0.85); }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* loader splash to prevent FOUC */
+  #app:empty::before {
+    content: ""; position: fixed; inset: 0;
+    background: var(--wave-cream);
+    background-image: url("assets/logo-mark.png");
+    background-size: 60px;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  /* responsive primitives */
+  .row { display: flex; }
+  .col { display: flex; flex-direction: column; }
+  .grid { display: grid; }
+  .gap-8 { gap: 8px; } .gap-12 { gap: 12px; } .gap-16 { gap: 16px; } .gap-24 { gap: 24px; } .gap-32 { gap: 32px; } .gap-48 { gap: 48px; } .gap-64 { gap: 64px; }
+  .wrap { flex-wrap: wrap; }
+  .center { align-items: center; justify-content: center; }
+
+  /* keep direct-anchor scroll positioning below the sticky nav */
+  section[id] { scroll-margin-top: 90px; }
+</style>
+
+<!-- React pinned + Babel -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+<div id="app"></div>
+
+<!-- App scripts (component code split into focused files; each exports to window) -->
+<script type="text/babel" src="js/data.jsx"></script>
+<script type="text/babel" src="js/mockups.jsx"></script>
+<script type="text/babel" src="js/components.jsx"></script>
+<script type="text/babel" src="js/home.jsx"></script>
+<script type="text/babel" src="js/case-study.jsx"></script>
+<script type="text/babel" src="js/app.jsx"></script>
+
+</body>
+</html>
