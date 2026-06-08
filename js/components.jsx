@@ -320,8 +320,30 @@ function ContactModal({ open, onClose }) {
     if (!form.message.trim()) errs.message = "Tell us about your project";
     if (Object.keys(errs).length) { setErrors(errs); return; }
     setSubmitting(true);
-    // simulate network
-    setTimeout(() => { setSubmitting(false); setSubmitted(true); }, 720);
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        access_key: "f9cc7955-7942-48e2-a3c9-ed068cc95923",
+        name: form.name,
+        email: form.email,
+        company: form.company,
+        project_types: form.projectTypes.join(", "),
+        budget: form.budget,
+        message: form.message,
+        subject: `New project inquiry from ${form.name}`,
+      }),
+    })
+      .then(r => r.json())
+      .then(data => {
+        setSubmitting(false);
+        if (data.success) setSubmitted(true);
+        else setErrors({ message: "Something went wrong. Please try again." });
+      })
+      .catch(() => {
+        setSubmitting(false);
+        setErrors({ message: "Something went wrong. Please try again." });
+      });
   };
 
   if (!open) return null;
