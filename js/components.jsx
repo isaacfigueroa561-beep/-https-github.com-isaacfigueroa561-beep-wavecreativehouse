@@ -320,7 +320,7 @@ function ContactModal({ open, onClose }) {
     if (!form.message.trim()) errs.message = "Tell us about your project";
     if (Object.keys(errs).length) { setErrors(errs); return; }
     setSubmitting(true);
-    emailjs.send("service_9rt3v18", "template_aarotet", {
+    emailjs.send("service_9rt3v18", "template_b2c4o5o", {
       from_name: form.name,
       from_email: form.email,
       email: form.email,
