@@ -320,8 +320,22 @@ function ContactModal({ open, onClose }) {
     if (!form.message.trim()) errs.message = "Tell us about your project";
     if (Object.keys(errs).length) { setErrors(errs); return; }
     setSubmitting(true);
-    // simulate network
-    setTimeout(() => { setSubmitting(false); setSubmitted(true); }, 720);
+    emailjs.send("service_9rt3v18", "template_b2c4o5o", {
+      from_name: form.name,
+      from_email: form.email,
+      email: form.email,
+      company: form.company,
+      project: [form.projectTypes.join(", "), form.budget].filter(Boolean).join(" | Budget: "),
+      message: form.message,
+    })
+      .then(() => {
+        setSubmitting(false);
+        setSubmitted(true);
+      })
+      .catch(() => {
+        setSubmitting(false);
+        setErrors({ message: "Something went wrong. Please try again." });
+      });
   };
 
   if (!open) return null;
