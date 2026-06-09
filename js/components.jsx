@@ -323,9 +323,9 @@ function ContactModal({ open, onClose }) {
     emailjs.send("service_9rt3v18", "template_aarotet", {
       from_name: form.name,
       from_email: form.email,
+      email: form.email,
       company: form.company,
-      project_types: form.projectTypes.join(", "),
-      budget: form.budget,
+      project: [form.projectTypes.join(", "), form.budget].filter(Boolean).join(" | Budget: "),
       message: form.message,
     })
       .then(() => {
