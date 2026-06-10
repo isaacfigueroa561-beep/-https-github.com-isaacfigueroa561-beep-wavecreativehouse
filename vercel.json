@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/precision-paint-pros", "destination": "/precision-paint-pros.html" }
+  ]
+}
